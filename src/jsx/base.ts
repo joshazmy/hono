@@ -349,6 +349,11 @@ export class JSXNode implements HtmlEscaped {
         ? (key) => toSVGAttributeName(normalizeIntrinsicElementKey(key))
         : (key) => normalizeIntrinsicElementKey(key)
     for (let [key, v] of Object.entries(props)) {
+      const normalized = normalizeIntrinsicElementKey(key)
+      // an alias such as `className` must not duplicate the attribute of the canonical prop
+      if (normalized !== key && props[normalized] != null) {
+        continue
+      }
       key = normalizeKey(key)
       if (!isValidAttributeName(key)) {
         continue

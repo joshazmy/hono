@@ -281,6 +281,21 @@ describe('render to string', () => {
     expect(template.toString()).toBe('<link>https://example.com</link>')
   })
 
+  describe('alias props', () => {
+    it('emits a single class attribute when class and className are both set', () => {
+      expect(String(<div class='a' className='b' />)).toBe('<div class="a"></div>')
+      expect(String(<div className='b' class='a' />)).toBe('<div class="a"></div>')
+    })
+
+    it('falls back to the alias when the canonical prop is nullish', () => {
+      expect(String(<div class={undefined} className='b' />)).toBe('<div class="b"></div>')
+    })
+
+    it('emits a single for attribute when for and htmlFor are both set', () => {
+      expect(String(<label htmlFor='b' for='a' />)).toBe('<label for="a"></label>')
+    })
+  })
+
   describe('programmatic tag names', () => {
     it('Should throw when jsx() receives a tag name that can break out of the HTML context', () => {
       const payloads = [
